@@ -2,7 +2,7 @@
 (function (root) {
 'use strict';
 const C = { ink: '#0d1b2a', navy: '#0f2f4f', ai: '#1b4f7a', sea: '#1d6f8c', shu: '#d8331f', ki: '#f6b91d', shiro: '#fbf6e6', skin: '#e0a878', silver: '#dfe7ea' };
-const ship = { name: '善治丸', hull: C.shiro, band: C.shu, flag: C.shu };
+const ship = { name: L('善治丸', 'ZENJI MARU'), hull: C.shiro, band: C.shu, flag: C.shu };
 const lerp = (a, b, t) => a + (b - a) * t, TAU = Math.PI * 2;
 /* マグロ。原点は体のまん中、右むき、長さ len。wag=尾のふり(-1..1) bend=体のしなり */
 const TOP = [[0, .0], [.04, .035], [.12, .083], [.22, .118], [.34, .135], [.48, .128], [.62, .1], [.76, .06], [.88, .024], [.95, .014]];
@@ -43,6 +43,13 @@ function other(g, k, len, wag = 0) {
 /* 大漁旗 */
 function flag(g, x, y, w, h, t, txt = '大漁', fc = ship.flag) { g.save(); g.translate(x, y); g.beginPath(); const n = 12, W = s => Math.sin(t * 5 - s * 5) * h * .07 * s; g.moveTo(0, 0); for (let i = 1; i <= n; i++) g.lineTo(w * i / n, W(i / n)); for (let i = n; i >= 0; i--) g.lineTo(w * i / n, h + W(i / n)); g.closePath(); g.fillStyle = fc; g.fill(); g.save(); g.clip(); g.fillStyle = C.shiro; g.beginPath(); g.arc(w * .5, h * .5 + W(.5), h * .36, 0, TAU); g.fill(); g.fillStyle = C.ai; g.fillRect(0, h * .84, w, h * .3); g.restore(); g.fillStyle = fc === C.ki ? C.shu : fc; g.font = `900 ${h * .33}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w * .5, h * .52 + W(.5)); g.strokeStyle = C.ink; g.lineWidth = Math.max(1, h * .03); g.stroke(); g.restore(); }
 const dark = c => { const n = parseInt(c.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 < 130; };
+/* 位のしるし：にぎりずし。k=位（0 皮 1 赤身 2 中トロ 3 大トロ 4 特上 5 伝説） */
+function sushi(k) {
+  const col = ['#3d5f7a', '#b4232c', '#e0646a', '#f6a9a4', '#f9bcb4', '#f9bcb4'][k], st = ['#a9bfcc', '#d0474c', '#f3a3a0', '#fff1ec', '#fff8f4', '#fff8f4'][k], n = [0, 2, 4, 7, 8, 8][k], top = 'M14 66C20 34 62 20 108 20c44 0 74 14 80 40 2 9-6 14-16 12-46-9-98-8-142 4-11 3-18 0-16-10z'; let m = '';
+  for (let i = 0; i < n; i++) { const x = 30 + (i + .5) * 142 / n; m += `<path d="M${x - 12} 84C${x - 2} 62 ${x + 2} 44 ${x + 18} 14" fill="none" stroke="${st}" stroke-width="${k > 2 ? 6 : 4}"/>`; } if (!k) m = `<path d="M10 74C50 44 130 40 192 58v30H10z" fill="${st}"/>`;
+  const star = (x, y, r) => `<path d="M${x} ${y - r}l${r * .28} ${r * .72} ${r * .72} ${r * .28}-${r * .72} ${r * .28}-${r * .28} ${r * .72}-${r * .28}-${r * .72}-${r * .72}-${r * .28} ${r * .72}-${r * .28}z" fill="${C.ki}" stroke="${C.ink}" stroke-width="2.5"/>`, id = 'su' + k;
+  return `<svg class="sushi" viewBox="0 -14 200 142" aria-hidden="true"><defs><clipPath id="${id}"><path d="${top}"/></clipPath></defs><path d="M28 76c0-22 30-32 74-32s72 10 72 32c0 28-26 38-72 38S28 104 28 76z" fill="#fffdf6" stroke="${C.ink}" stroke-width="5"/>${[[50, 96], [78, 104], [108, 98], [136, 104], [156, 92], [92, 90], [122, 88]].map(([x, y]) => `<path d="M${x - 5} ${y}q5-5 10 0" fill="none" stroke="#c9bd9c" stroke-width="3" stroke-linecap="round"/>`).join('')}<path d="${top}" fill="${col}"/><g clip-path="url(#${id})">${m}</g><path d="${top}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>${k > 2 ? star(26, 20, 16) + star(182, 26, 12) : ''}${k > 3 ? star(178, 104, 13) + star(16, 100, 10) : ''}${k > 4 ? `<path d="M78 18l-6-28 18 12 12-16 12 16 18-12-6 28z" fill="${C.ki}" stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"/>` : ''}</svg>`;
+}
 function nameOn(g, s, x, y, px, max, bg) { g.fillStyle = dark(bg) ? C.shiro : C.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${px}px sans-serif`; g.fillText(s, x, y, max); }
 /* うしろから見た漁船。u=1mの大きさ。足もとが原点 */
 function boatBack(g, u, t, o = {}) {
@@ -82,5 +89,5 @@ const FACE = {
   t: svg(`<rect width="100" height="100" fill="#cfd8b6"/>${body('#5b6470')}<path d="M27 40v18c0 15 10 25 23 25s23-10 23-25V40z" fill="#cf9468" ${S}/><path d="M28 64c2 22 12 30 22 30s20-8 22-30c-6 6-14 4-22 4s-16 2-22-4z" fill="#f4f1e8" ${S}/><path d="M34 54c3-3 8-3 11 0M55 54c3-3 8-3 11 0M44 74h12" ${S} fill="none"/><path d="M31 47c4-6 11-5 14-2M69 47c-4-6-11-5-14-2" stroke="#f4f1e8" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M23 42c0-20 12-27 27-27s27 7 27 27c-16-5-38-5-54 0z" fill="#f4f1e8" ${S}/><path d="M24 38c16-6 36-6 52 0" stroke="${C.ai}" stroke-width="6" fill="none"/>`),
   k: svg(`<rect width="100" height="100" fill="#b9c7ea"/>${body('#ef7a2a')}<path d="M27 42v16c0 15 10 24 23 24s23-9 23-24V42z" fill="#d79a68" ${S}/><path d="M22 48c-3-22 6-36 28-38l-4 7 14-7-2 7 14-3-5 7 10 3c3 8 3 16 1 24l-7-12-9 6-10-7-12 7-9-5z" fill="#e8c65a" ${S}/><path d="M32 52h15v8H33zM53 52h15l-1 8H53zM47 54h6" fill="${C.ink}" ${S}/><path d="M42 71c6 5 12 4 17-2" ${S} fill="none"/>`),
 };
-root.ART = { ship, other, dark, C, tuna, flag, boatBack, boatSide, man, bird, waves, FACE };
+root.ART = { sushi, ship, other, dark, C, tuna, flag, boatBack, boatSide, man, bird, waves, FACE };
 })(window);

@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>ボウズじゃ帰れない — 大間マグロ一本釣り</title>
-<meta name="description" content="津軽海峡で、群れの頭を取り、糸一本でマグロとたたかう。船のローンはあと3,000万円。大間の一本釣りゲーム。">
-<meta property="og:title" content="ボウズじゃ帰れない — 大間マグロ一本釣り">
-<meta property="og:description" content="大間の海で、糸一本のマグロ釣り。群れの頭を取り、跳ぶマグロと綱引きし、最後は銛でとどめ。船のローンはあと3,000万円。船の名前と色は自分で決められます。スマホとパソコンのブラウザで無料で遊べます。">
+<title>めざせ大トロ！ — マグロ一本釣りゲーム / OH! TORO</title>
+<meta name="description" content="糸1本で巨大マグロと勝負。皮から赤身、中トロ、そして大トロへ。日本一の漁師をめざす、笑えて熱い釣りゲーム。 Become Japan’s No.1 tuna fisherman in this funny, dramatic fishing game. English available.">
+<meta property="og:title" content="めざせ大トロ！ — マグロ一本釣りゲーム / OH! TORO">
+<meta property="og:description" content="糸1本で巨大マグロと勝負。皮、赤身、中トロ、そして大トロへ。日本一の漁師をめざす釣りゲーム。スマホとパソコンのブラウザで無料。 / Hook giant tuna, rise from Skin to Otoro, and become Japan’s No.1 tuna fisherman. Free in your browser. English available.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://hitohiracorp-bit.github.io/bouzu-ja-kaerenai/">
 <meta property="og:image" content="https://hitohiracorp-bit.github.io/bouzu-ja-kaerenai/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
-<meta name="theme-color" content="#d8331f">
-<link rel="stylesheet" href="style.css?v=202701011927">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍣</text></svg>">
+<meta name="theme-color" content="#1f7f97">
+<link rel="stylesheet" href="style.css?v=202701020110">
 </head>
 <body>
 <canvas id="cv" aria-label="ゲーム画面"></canvas>
@@ -25,19 +27,20 @@
   <b id="bc">エサを<br>投げる</b>
 </div>
 <div id="rod" hidden>
-  <div id="gz"><div class="gl"><b id="len"></b><span id="tl">糸の張り</span></div><div id="ten"><i></i><u></u></div><div class="gs"><div><span>魚の体力</span><em id="sta"><i></i></em></div><div><span>身焼け</span><em id="hea"><i></i></em></div></div></div>
+  <div id="gz"><div class="gl"><b id="len"></b><span id="tl">糸の張り</span></div><div id="ten"><i></i><u></u></div><div class="gs"><div><span id="sl">魚の体力</span><em id="sta"><i></i></em></div><div><span id="hl">熱さ</span><em id="hea"><i></i></em></div></div></div>
   </div>
 <div id="cut" hidden></div>
 <div id="hint" hidden></div>
 <button id="shock" hidden>電気<br>ショッカー<small></small></button>
 <button id="one" hidden></button>
 <main id="ui"></main>
-<script src="data.js?v=202701011927"></script>
-<script src="core.js?v=202701011927"></script>
-<script src="art.js?v=202701011927"></script>
-<script src="music.js?v=202701011927"></script>
-<script src="sound.js?v=202701011927"></script>
-<script src="scene.js?v=202701011927"></script>
-<script src="main.js?v=202701011927"></script>
+<script src="data.js?v=202701020110"></script>
+<script src="lang.js?v=202701020110"></script>
+<script src="core.js?v=202701020110"></script>
+<script src="art.js?v=202701020110"></script>
+<script src="music.js?v=202701020110"></script>
+<script src="sound.js?v=202701020110"></script>
+<script src="scene.js?v=202701020110"></script>
+<script src="main.js?v=202701020110"></script>
 </body>
 </html>

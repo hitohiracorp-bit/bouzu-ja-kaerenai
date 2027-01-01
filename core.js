@@ -24,6 +24,11 @@ class Search {
   /* いま頭を取れている群れ */
   lead() { let r = null, m = T.zoneR; for (const s of this.schools) if (!s.sink) { const z = this.zone(s), d = Math.hypot(z.x - this.boat.x, z.y - this.boat.y); if (d < m) { m = d; r = s; } } return r && { s: r, q: 1 - m / T.zoneR }; }
   near() { let r = null, m = 1e9; for (const s of this.schools) if (!s.sink) { const d = Math.hypot(s.x - this.boat.x, s.y - this.boat.y); if (d < m) { m = d; r = s; } } return { s: r, d: m }; }
+  /* はじめの案内：いちばん近い群れの前へ、どちらに曲がるか（うしろから乗り上げないように 回りこむ） */
+  guide() {
+    const b = this.boat; let r = null, m = 1e9; for (const s of this.schools) if (!s.sink) { const z = this.zone(s), d = Math.hypot(z.x - b.x, z.y - b.y); if (d < m) { m = d; r = s; } } if (!r) return null;
+    let z = this.zone(r); const sn = Math.sin(r.a), cs = Math.cos(r.a), dx = b.x - r.x, dy = b.y - r.y, al = dx * sn + dy * cs, la = dx * cs - dy * sn; if (al < 12) { const k = la >= 0 ? 1 : -1; z = { x: r.x + cs * 26 * k + sn * 24, y: r.y - sn * 26 * k + cs * 24 }; } return { d: m, e: wrap(Math.atan2(z.x - b.x, z.y - b.y) - b.a) };
+  }
   cast() {
     if (this.cool > 0) return null; this.cool = 1.3; const l = this.lead(); if (l) { this.ev.push('bite'); return l; }
     this.fuel -= 2; this.ev.push(this.near().d < 60 ? 'behind' : 'empty'); return null;
@@ -101,7 +106,7 @@ class Fight {
     if (this.ring) { this.ring -= dt; if (this.ring <= 0) { this.ring = 0; this.mode = 'stun'; this.next = null; this.mt = T.stun; this.S = Math.max(.05, S - .22); this.ev.push('shock'); } }
     this.mt -= dt;
     /* 走る・向かってくる前には、かならず前ぶれがある */
-    if (this.mt <= 0 && !this.next) { const n = this.choose(); if (n === 'run' || n === 'rush') { this.next = n; this.warn = T.warn; this.ev.push('warn'); } else this.set(n); }
+    if (this.mt <= 0 && !this.next) { const n = this.choose(); if (n === 'run' || n === 'rush') { this.next = n; this.warn = T.warn + (this.help || 0) * 1.4; this.ev.push('warn'); } else this.set(n); }
     if (this.next) { this.warn -= dt; if (this.warn <= 0) { const n = this.next; this.next = null; this.set(n); } }
     const m = this.mode; let tg, v;
     /* 引きっぱなしだと、張りがじわじわ上がる。ゆるめると、もどる */

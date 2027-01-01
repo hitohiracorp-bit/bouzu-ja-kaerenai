@@ -72,3 +72,12 @@ body.m-fight.act #call{top:calc(max(7vh,76px) + var(--st));font-size:clamp(23px,
 @media (prefers-reduced-motion:reduce){#cut>div{animation:none}}
 @media (max-height:480px){body.m-fight.act #call{top:10px;font-size:20px}#cut{top:112px}#cut svg{width:56px;height:56px}#cut p{font-size:19px}}
 body.act #cut{top:calc(84px + var(--st))}@media (max-height:480px){body.act #cut{top:30px}}
+
+/* 位・ふりがな・ことば */
+rt{font-size:.5em;font-weight:700;line-height:1;letter-spacing:0;-webkit-user-select:none;user-select:none}
+.row{flex-wrap:wrap}.title .row>*{flex:1 1 30%}
+.sushi{display:block;width:min(210px,48vw);height:auto;margin:6px auto}.rk{text-align:center}.rk h2 small{font-size:.6em;color:#42505b}
+.goal{display:flex;align-items:center;gap:14px;margin-top:10px;background:var(--paper2);border-radius:var(--r);padding:10px 14px}.goal .sushi{width:84px;margin:0;flex:none}.goal>div{flex:1;min-width:0;font-weight:800;font-size:16px}.goal b{font-size:20px;color:var(--accent-d)}.goal em{display:block;height:12px;background:#cfc29b;border-radius:3px;overflow:hidden;margin:6px 0 4px}.goal em i{display:block;height:100%;background:var(--accent)}.goal small{font-size:14px;color:#3c4a55}
+body.d0 .gs,body.d1 .gs>div:last-child{display:none}
+@media (max-height:480px){.rk .sushi{width:110px}}
+body.m-end .rk .sushi{width:132px;margin:2px auto}body.m-end .res div{padding:5px 2px}
