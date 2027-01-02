@@ -149,9 +149,23 @@ class Dress {
   tap() { if (this.i > 2 || this.wait > 0) return null; const d = Math.abs(this.x - .5), s = d < .09 ? 1 : d < .22 ? .6 : 0; this.sc.push(s); this.i++; this.ph = 0; this.wait = .55; return s; }
   get done() { return this.i > 2 && this.wait <= 0; }
 }
+/* ---------- 大漁モード：はねる魚を さわって とる。曲の拍に合わせて 出てくる ---------- */
+class Fever {
+  constructor() { this.t = 0; this.fish = []; this.nx = D.FEVER.wait - .4; this.lane = 1; this.n = 0; this.sushi = 0; this.boots = 0; this.raw = 0; this.stun = 0; this.pile = []; this.out = 0; }
+  get p() { return clamp((this.t - D.FEVER.wait) / D.FEVER.T, 0, 1); } get done() { return this.p >= 1; }
+  step(dt) {
+    this.t += dt; this.stun = Math.max(0, this.stun - dt); const p = this.p;
+    while (this.t >= this.nx && p < .93) { const l = this.lane = (this.lane + 1 + (Math.random() * 2 | 0)) % 3, r = Math.random(), k = p > .2 && r < .1 ? 'boot' : r < (p > .78 ? .7 : .17) ? 'sushi' : r < .5 ? 'shiira' : 'buri'; this.out++; this.fish.push({ k, l, x: (l - 1) * .66 + rnd(-.1, .1), t: 0, d: 1.65 - .35 * p, h: rnd(.78, 1), dir: Math.random() < .5 ? -1 : 1, s: Math.random() }); this.nx += p < .33 ? .5625 : p < .7 ? .375 : .28125; }
+    for (const o of this.fish) { o.t += dt; } this.fish = this.fish.filter(o => o.got ? o.t < .42 : o.t < o.d);
+  }
+  /* 長靴をさわると、すこしのあいだ 手がとまる */
+  take(o) { if (!o || o.got || this.stun || this.done) return null; o.u = o.t / o.d; o.got = 1; o.t = 0; if (o.k === 'boot') { this.stun = .7; this.boots++; } else { this.n++; this.raw += D.FEVER.yen[o.k]; if (o.k === 'sushi') this.sushi++; } o.i = this.pile.length; this.pile.push(o); return o; }
+  /* キーボード用：左・まん中・右の、いちばん高い魚 */
+  top(l) { return this.fish.filter(o => !o.got && o.l === l).sort((a, b) => Math.abs(a.t / a.d - .5) - Math.abs(b.t / b.d - .5))[0]; }
+}
 function value(trip, c, up) {
   const burn = Math.round(c.heat * 52 * (1 - up.ice * .22)), scar = c.hit === 'body' ? 16 : 0, care = Math.round((3 - c.care) * 8), q = clamp(100 - burn - scar - care, 5, 100), g = q >= 80 ? 'S' : q >= 65 ? 'A' : q >= 45 ? 'B' : 'C';
   const size = 1 + Math.max(0, c.kg - 100) / 400, per = Math.round((trip.first ? D.FIRST[g] : trip.base * D.GRADE[g]) * size / 100) * 100; return { q, g, burn, scar, care, per, yen: per * c.kg };
 }
-root.CORE = { bite, Search, Fight, Harpoon, Dress, value, T, clamp, lerp, wrap, pick, rnd, TAU };
+root.CORE = { bite, Search, Fight, Harpoon, Dress, Fever, value, T, clamp, lerp, wrap, pick, rnd, TAU };
 })(typeof window === 'undefined' ? globalThis : window);
